@@ -59,11 +59,13 @@ Run them in the order of their numbers.
 | `08_Results_supplement.R` | Cohort description, patient tables, sensitivity to the background size | `results_supplement.txt` |
 | `09_Cross_cause_figure.R` | Comparison of the feature effects on both causes | `global_cross_cause.png` |
 | `10_Global_statistics.R` | Statistics of the global analysis, aggregated trajectories, additivity | `stats_global.txt`, figures |
-| `11_CRSF_tuning_nested.R` | Nested hyperparameter tuning run of the forest | `tuning_*.csv` |
+| `11_CRSF_tuning_nested.R` | Nested hyperparameter tuning run of the CRSF | `tuning_*.csv` |
 | `12_Results_figures.R` | Figures of the main results (three case-study patients) | `main_case_*.png` |
 | `13_Axiom_verification.R` | Numerical verification of the Shapley properties | `axiom_verification.txt`, `.csv` |
 
 Scripts `04` to `13` load `01` to `03` themselves where they need the models, so those three do not have to be run separately.
+
+Note on the additivity files: `additivity_sums.csv` (script `06`) is based on the out-of-fold predictions of the cross-validation and is not used in the thesis. The additivity results of the thesis come from `additivity_patients.csv` (script `10`, models fitted to all patients).
 
 ```r
 source("04_CompSHAP_application.R")
@@ -82,13 +84,13 @@ Script `08` compares the results of both background sizes. The run with 50 patie
 
 ## Runtime
 
-On the laptop used for the thesis, the explanations of the six case-study patients in `04` took about six minutes (one KernelSHAP call: about 0.09 s for Fine-Gray and 0.5 s for the forest).
+On the laptop used for the thesis, the explanations of the six case-study patients in `04` took about six minutes (one KernelSHAP call: about 0.09 s for Fine-Gray and 0.5 s for the CRSF).
 
 `07_Global_importance.R` saves partial results in `global_parts/` and skips parts that already exist. Delete this folder to recompute everything.
 
 ## Reproducibility
 
-The random seeds of the forest, the background sample, the cross-validation and the random patient sample are fixed in the scripts. The case-study patients are selected deterministically.
+The random seeds of the CRSF, the background sample, the cross-validation and the random patient sample are fixed in the scripts. The case-study patients are selected deterministically.
 
 ## Method in brief
 
